@@ -520,7 +520,11 @@ def generate_dataset_group_by_blueprint(dataset_group_blueprint: DatasetGroupBlu
             subset_klass = FineTuningSubset
             dataset_klass = FineTuningDataset
 
-        subsets = [subset_klass(**asdict(subset_blueprint.params)) for subset_blueprint in dataset_blueprint.subsets]
+        # validation keeps every caption, so its loss stays comparable between runs (kohya-ss/sd-scripts #2514)
+        no_caption_dropout = {"caption_dropout_rate": 0.0, "caption_dropout_every_n_epochs": 0, "caption_tag_dropout_rate": 0.0}
+        subsets = [
+            subset_klass(**{**asdict(subset_blueprint.params), **no_caption_dropout}) for subset_blueprint in dataset_blueprint.subsets
+        ]
         dataset = dataset_klass(subsets=subsets, **asdict(dataset_blueprint.params), **extra_dataset_params)
         val_datasets.append(dataset)
 

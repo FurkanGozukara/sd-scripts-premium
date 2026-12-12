@@ -1,6 +1,6 @@
 import functools
 import gc
-from typing import Optional, Union
+from typing import Optional, Sequence, Union
 
 import torch
 
@@ -180,3 +180,29 @@ def init_ipex():
             return
     except Exception as e:
         print("failed to initialize ipex:", e)
+
+
+def set_vram_limit_fraction(fraction: Optional[float], devices: Sequence[Union[str, torch.device]]) -> list:
+    """Limit the VRAM this process can reserve on each CUDA device of `devices` to `fraction` of its total memory
+    (`--vram_limit_fraction`, kohya-ss sd-scripts a843a90); returns the limited devices, such as ["cuda:0"].
+
+    PyTorch's caching allocator reuses a freed block only for a request of the same size or smaller, so with input
+    shapes that vary per step the cache grows well past the memory in use (kohya: MOSS-Image LoRA without gradient
+    checkpointing, 32 GiB in use, 54 GiB reserved); on Windows the excess goes to shared GPU memory and the training
+    slows down. With the limit, PyTorch frees the cache and retries instead; a training that really needs more stops with
+    an out of memory error. Only the training devices are given: setting the limit creates a CUDA context."""
+    if fraction is None:
+        return []
+    if not 0.0 < fraction <= 1.0:
+        raise ValueError(f"vram_limit_fraction must be greater than 0 and not greater than 1: {fraction}")
+    if not HAS_CUDA:
+        return []
+    limited = []
+    for device in devices:
+        device = torch.device(device)
+        if device.type != "cuda":
+            continue
+        index = device.index if device.index is not None else torch.cuda.current_device()
+        torch.cuda.set_per_process_memory_fraction(fraction, index)
+        limited.append(f"cuda:{index}")
+    return limited

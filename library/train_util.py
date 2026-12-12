@@ -30,7 +30,7 @@ from tqdm import tqdm
 from packaging.version import Version
 
 import torch
-from library.device_utils import init_ipex, clean_memory_on_device
+from library.device_utils import init_ipex, clean_memory_on_device, set_vram_limit_fraction
 from library.strategy_base import LatentsCachingStrategy, TokenizeStrategy, TextEncoderOutputsCachingStrategy, TextEncodingStrategy
 
 init_ipex()
@@ -4216,6 +4216,14 @@ def add_training_arguments(parser: argparse.ArgumentParser, support_dreambooth: 
     )
     parser.add_argument("--seed", type=int, default=None, help="random seed for training / 学習時の乱数のseed")
     parser.add_argument(
+        "--vram_limit_fraction",
+        type=float,
+        default=None,
+        help="limit the VRAM this process can reserve to this fraction of the total memory of each training GPU (e.g. 0.95):"
+        " PyTorch frees its cached memory instead of exceeding it, which avoids the slowdown of shared GPU memory on Windows;"
+        " a training that really needs more stops with an out of memory error. default None (no limit)",
+    )
+    parser.add_argument(
         "--gradient_checkpointing", action="store_true", help="enable gradient checkpointing / gradient checkpointingを有効にする"
     )
     parser.add_argument(
@@ -5792,6 +5800,10 @@ def prepare_accelerator(args: argparse.Namespace):
         deepspeed_plugin=deepspeed_plugin,
     )
     print("accelerator device:", accelerator.device)
+    vram_limit_fraction = getattr(args, "vram_limit_fraction", None)  # caching tools have no training arguments
+    limited_devices = set_vram_limit_fraction(vram_limit_fraction, [accelerator.device])
+    if limited_devices:
+        logger.info(f"VRAM is limited to {vram_limit_fraction:.0%} of the total memory on {', '.join(limited_devices)}")
     return accelerator
 
 
