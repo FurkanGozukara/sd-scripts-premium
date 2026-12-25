@@ -1,3 +1,90 @@
+<!-- SECOURSES:START -->
+<div align="center">
+
+# Kohya sd-scripts Premium: Faster FLUX DreamBooth and LoRA Training
+
+**The SECourses version of Kohya's sd-scripts with Torch Compile, FP8 scaled LoRA training and CPU text encoder caching for FLUX on small GPUs.**
+
+<a href="https://www.patreon.com/posts/112099700"><img src="https://img.shields.io/badge/Patreon-Get%20the%20files-F96854?style=for-the-badge&amp;logo=patreon&amp;logoColor=white" alt="Kohya FLUX Fine Tuning / DreamBooth Training Tutorial: Windows &amp; Cloud"></a>
+<a href="https://furkangozukara.com/apps/kohya-flux-fine-tuning-dreambooth-training-tutorial-windows-cloud/"><img src="https://img.shields.io/badge/Guide-furkangozukara.com-0EA5E9?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=white" alt="Guide on furkangozukara.com"></a>
+<a href="https://www.youtube.com/watch?v=FvpWy1x5etM"><img src="https://img.shields.io/badge/YouTube-SECourses-C50C0C?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="SECourses video tutorial on YouTube"></a>
+<a href="https://discord.com/servers/software-engineering-courses-secourses-772774097734074388"><img src="https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="SECourses Discord community"></a>
+
+</div>
+
+> [!IMPORTANT]
+> **This copy is made for SECourses Patreon members.** Get the 1-click installer, the files and every update from this Patreon post: **[Kohya FLUX Fine Tuning / DreamBooth Training Tutorial: Windows & Cloud](https://www.patreon.com/posts/112099700)**
+>
+> Not a member, or have a question about the SECourses files? Ask me through [the About page of furkangozukara.com](https://furkangozukara.com/about/).
+>
+> Original project: [kohya-ss/sd-scripts](https://github.com/kohya-ss/sd-scripts)
+
+These are the training scripts that run behind the SECourses Premium Kohya trainer. They come from [sd-scripts by Kohya](https://github.com/kohya-ss/sd-scripts), the well-known collection for DreamBooth, LoRA and fine-tuning of Stable Diffusion, SDXL, SD3 and FLUX.1 models.
+
+SECourses added Torch Compile support that works together with block swap, on-the-fly FP8 scaled base weights for LoRA training, memory-efficient model loading and text encoder caching on the CPU for cards under 10 GB. The configs tuned for these additions and the installers are in the Patreon post.
+
+## What you get
+
+- Torch Compile for FLUX LoRA and DreamBooth: 5 to 20% faster steps in our tests, depending on the config
+- FP8 scaled LoRA training: 29.3 GB of VRAM went down to 21.6 GB in our example
+- CPU text encoder caching for GPUs with less than 10 GB
+- Multi-GPU fine-tuning on 80 GB cards
+- The training speed shows after the first step when all images have the same size
+
+## 📺 Video tutorials
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=FvpWy1x5etM"><img src="https://img.youtube.com/vi/FvpWy1x5etM/maxresdefault.jpg" width="100%" alt="Train FLUX on Your Own Photos With Just a 6 GB GPU: Full Fine-Tuning Course (Kohya, 2024)"></a><br><a href="https://www.youtube.com/watch?v=FvpWy1x5etM"><b>Train FLUX on Your Own Photos With Just a 6 GB GPU: Full Fine-Tuning Course (Kohya, 2024)</b></a><br><a href="https://furkangozukara.com/videos/train-flux-on-your-own-photos-with-just-a-6-gb-gpu-full-fine-tuning/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=RQHmyJVOHXo"><img src="https://img.youtube.com/vi/RQHmyJVOHXo/maxresdefault.jpg" width="100%" alt="FLUX SRPO: The Small Realism Model That Trains on 6GB GPUs, Tested Against FLUX 2 Pro"></a><br><a href="https://www.youtube.com/watch?v=RQHmyJVOHXo"><b>FLUX SRPO: The Small Realism Model That Trains on 6GB GPUs, Tested Against FLUX 2 Pro</b></a><br><a href="https://furkangozukara.com/videos/can-a-flux-model-you-can-train-on-a-6gb-gpu-beat-flux-2-pro-my/">Chapters, notes and transcript</a></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=nySGu12Y05k"><img src="https://img.youtube.com/vi/nySGu12Y05k/maxresdefault.jpg" width="100%" alt="Train FLUX on Your Own Photos With Just 8GB VRAM: Kohya GUI LoRA Tutorial (2024, Windows)"></a><br><a href="https://www.youtube.com/watch?v=nySGu12Y05k"><b>Train FLUX on Your Own Photos With Just 8GB VRAM: Kohya GUI LoRA Tutorial (2024, Windows)</b></a><br><a href="https://furkangozukara.com/videos/train-flux-on-your-own-photos-with-just-8gb-vram-kohya-gui-lora/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=-uhL2nW7Ddw"><img src="https://img.youtube.com/vi/-uhL2nW7Ddw/maxresdefault.jpg" width="100%" alt="No Powerful GPU? Train a FLUX LoRA in the Cloud in Under 1 Hour (2024 Kohya Guide)"></a><br><a href="https://www.youtube.com/watch?v=-uhL2nW7Ddw"><b>No Powerful GPU? Train a FLUX LoRA in the Cloud in Under 1 Hour (2024 Kohya Guide)</b></a><br><a href="https://furkangozukara.com/videos/no-powerful-gpu-train-a-flux-lora-in-the-cloud-in-under-1-hour-2024/">Chapters, notes and transcript</a></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=EEV8RPohsbw"><img src="https://img.youtube.com/vi/EEV8RPohsbw/maxresdefault.jpg" width="100%" alt="Train SDXL on Yourself: DreamBooth Full Fine-Tuning With Kohya on Windows and RunPod (2023)"></a><br><a href="https://www.youtube.com/watch?v=EEV8RPohsbw"><b>Train SDXL on Yourself: DreamBooth Full Fine-Tuning With Kohya on Windows and RunPod (2023)</b></a><br><a href="https://furkangozukara.com/videos/train-sdxl-on-yourself-dreambooth-full-fine-tuning-with-kohya-on/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=Ym9rdfy2VZ0"><img src="https://img.youtube.com/vi/Ym9rdfy2VZ0/maxresdefault.jpg" width="100%" alt="FLUX Model of Yourself on a Cloud GPU: Install Kohya on Massed Compute"></a><br><a href="https://www.youtube.com/watch?v=Ym9rdfy2VZ0"><b>FLUX Model of Yourself on a Cloud GPU: Install Kohya on Massed Compute</b></a><br><a href="https://furkangozukara.com/videos/no-big-gpu-train-your-own-flux-lora-on-a-cloud-gpu-kohya-setup-on/">Chapters, notes and transcript</a></td>
+</tr>
+</table>
+
+## 📖 Guides on furkangozukara.com
+
+- [Kohya FLUX Fine Tuning / DreamBooth Training Tutorial: Windows & Cloud](https://furkangozukara.com/apps/kohya-flux-fine-tuning-dreambooth-training-tutorial-windows-cloud/): Kohya FLUX full fine tuning / DreamBooth trains full checkpoints with configs for GPUs with as low as 8 GB VRAM, all using Torch Compile on Windows and Linux.
+- [Kohya FLUX LoRA Training Best Settings and Configs by VRAM](https://furkangozukara.com/guides/kohya-flux-lora-training-settings-vram/): Kohya FLUX LoRA training best settings by VRAM. Pick the ready config for 4 GB to 48 GB GPUs, use FP8 Scaled and block swap, and choose FLUX Dev, Krea or SRPO.
+- [How to Train a LoRA on a Low VRAM GPU (6 GB and 8 GB)](https://furkangozukara.com/guides/train-lora-on-low-vram-gpu/): Train LoRA on low VRAM GPU cards with 6 GB or 8 GB. See which models and trainers fit, how block swap and FP8 cut VRAM, and how to free VRAM before you start.
+- [FLUX AI Image Tutorials: FLUX Dev, Kontext, Krea, LoRA Training & Speed Tests](https://furkangozukara.com/playlists/flux-tutorials/): Everything about FLUX image models by Black Forest Labs: run FLUX Dev, FLUX Kontext and other FLUX models locally in ComfyUI and SwarmUI.
+- [LoRA and Fine-Tuning Training: Kohya, Musubi Tuner, OneTrainer, AI Toolkit](https://furkangozukara.com/topics/lora-training/): Train your own LoRAs and full checkpoints (FLUX, Qwen Image, Wan, SDXL, SD 1.5): 1-click trainer installers, the best configs, full tutorials and our training research.
+
+## 🧩 Related SECourses apps and posts
+
+- **[Kohya FLUX LoRA Training: Full Tutorial & Configs for Windows & Cloud](https://www.patreon.com/posts/110879657)**: Kohya SS GUI FLUX LoRA training step by step, with the best optimized configs for 4 GB to 48 GB GPUs and a 68 minute Windows tutorial with 74 chapters. ([guide](https://furkangozukara.com/apps/kohya-flux-lora-training-full-tutorial-configs-for-windows-cloud/))
+- **[FLUX 2 vs FLUX SRPO & New Kohya SS GUI Premium FLUX Training App](https://www.patreon.com/posts/144404198)**: FLUX 2 Pro compared with a trained FLUX SRPO model, plus the new Kohya trainer V35 that trains FLUX on GPUs with as little as 6 GB VRAM. ([guide](https://furkangozukara.com/apps/flux-2-vs-flux-srpo-new-kohya-ss-gui-premium-flux-training-app/))
+- **[Extract LoRA From FLUX & SDXL DreamBooth Models: Tutorial & Comparison](https://www.patreon.com/posts/112335162)**: LoRA extraction from FLUX and SDXL DreamBooth models in Kohya, compared with fine tuning and LoRA training; higher ranks, up to 640, give better results. ([guide](https://furkangozukara.com/apps/extract-lora-from-flux-sdxl-dreambooth-models-tutorial-comparison/))
+- **[Musubi Tuner App: 1-Click LoRA & Fine-Tune Training With 435 Presets](https://www.patreon.com/posts/137551634)**: SECourses Musubi Tuner trains LoRAs and full fine-tunes of Qwen Image, Wan 2.2, FLUX 2, Z Image and LTX 2.3 on Windows or cloud GPUs with 435 ready presets. ([guide](https://furkangozukara.com/apps/musubi-tuner-app-1-click-lora-fine-tune-training-with-435-presets/))
+
+## ❓ Questions and answers
+
+**Where are the FLUX DreamBooth configs for these scripts?**
+
+They are in the zip of the [Kohya FLUX Fine Tuning post on Patreon](https://www.patreon.com/posts/112099700), together with the Windows and cloud installers. The same zip also holds the LoRA configs.
+
+**How much VRAM does FLUX fine-tuning need?**
+
+The SECourses DreamBooth configs start at 8 GB with Torch Compile. Small cards swap blocks to system memory, so they train slower.
+
+**Should I use these scripts or the Kohya GUI?**
+
+Most people use the GUI, which writes the commands for you. Our [Kohya GUI fork](https://github.com/FurkanGozukara/kohya_ss) is made to work with these scripts.
+
+## 🔗 SECourses links
+
+[Patreon](https://www.patreon.com/c/SECourses) · [furkangozukara.com](https://furkangozukara.com/) · [YouTube](https://www.youtube.com/@SECourses) · [Discord](https://discord.com/servers/software-engineering-courses-secourses-772774097734074388) · [Stable Diffusion and generative AI hub](https://github.com/FurkanGozukara/Stable-Diffusion) · [About Dr. Furkan Gözükara](https://furkangozukara.com/about/)
+
+---
+
+<!-- SECOURSES:END -->
+
 This repository contains training, generation and utility scripts for Stable Diffusion.
 
 ## FLUX.1 and SD3 training (WIP)
